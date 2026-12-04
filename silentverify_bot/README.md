@@ -14,9 +14,12 @@ gives the same "watch the money flow" view with real market prices.
 ## The strategy loses money on purpose
 
 `strategies/SimpleEmaCross.py` buys when the 9-period EMA crosses above the 21-period EMA and sells on
-the opposite cross. It is a teaching example, not an edge. A 30-day backtest on real OKX 5m data
-(BTC, ETH, SOL) gave 639 trades, a 12.5% win rate and about -23% total, mostly from fees and noise.
-Do not take it live.
+the opposite cross, on 1-hour candles. It is a teaching example, not an edge. A 90-day backtest on
+real OKX data (BTC, ETH, SOL) gave 151 trades (about 1.7 a day), a 24.5% win rate and about -8.5%
+total, mostly from fees and noise. Do not take it live.
+
+(An earlier 5-minute version made 639 trades in 30 days and lost about 23%, which also burned
+through the free passport quota in days. Hence the 1-hour default.)
 
 ## Setup
 
@@ -39,8 +42,8 @@ freqtrade trade -c config.bot.json --strategy SimpleEmaCross \
 Optional backtest first:
 
 ```bash
-freqtrade download-data -c config.bot.json --days 30 -t 5m
-freqtrade backtesting -c config.bot.json --strategy SimpleEmaCross --strategy-path silentverify_bot/strategies --timerange 20261101-
+freqtrade download-data -c config.bot.json --days 90 -t 1h
+freqtrade backtesting -c config.bot.json --strategy SimpleEmaCross --strategy-path silentverify_bot/strategies --timerange 20260905-
 ```
 
 ## Watching the money
@@ -85,9 +88,10 @@ Important:
 - **Use a throwaway key.** The key only signs messages and never holds or moves funds. Never use a
   key that controls real assets, and never paste one into chat or commit it.
 - **Free-tier quota:** the free key allows 100 certificate issuances per month. Each fill is one
-  issuance (plus one for the genesis entry), so a busy 5m bot can use it up in a few days. When the
-  quota is exhausted, recording fails quietly, trading continues, and the trail gets a gap. Use a
-  longer `timeframe`, fewer pairs, or your own key.
+  issuance (plus one for the genesis entry). At the 1-hour default that is roughly 3 to 4 fills a day,
+  so the quota lasts about a month. Do not shorten `timeframe` without expecting it to run out sooner.
+  When the quota is exhausted, recording fails quietly, trading continues, and the trail gets a gap. Use
+  fewer pairs, a longer `timeframe`, or your own key.
 - Failures in the trail never block trading.
 
 ## Tests

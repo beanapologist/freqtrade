@@ -29,7 +29,7 @@ class SimpleEmaCross(IStrategy):
 
     INTERFACE_VERSION = 3
 
-    timeframe = "5m"
+    timeframe = "1h"
     can_short = False
     startup_candle_count = 30
 
